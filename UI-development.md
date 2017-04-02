@@ -26,8 +26,7 @@ Enum UIMode has been defined as following:
 `export enum UIMode {`
     `Create = 1,`
     `Change = 2,`
-    `Display = 3,`
-    
+    `Display = 3,`    
     `Invalid = 9`
 `};`
 
