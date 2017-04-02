@@ -15,7 +15,12 @@ The detail page, show the detail information of one specified object only.It sup
 * Update (Change)
 
 ## List page
-TBD.
+
+For list page, there are actually two parts of information returned from API to UI. The first part is the total count, and second part is the just the current set.
+
+The JSON format:
+contentList: the real data;
+totalAmount: the amount of real data.
 
 ## Detail page
 Due to the complexity of the Detail page, provide a solid interface upon the Detail page will make the development much easier.
