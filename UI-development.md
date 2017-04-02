@@ -22,43 +22,45 @@ Due to the complexity of the Detail page, provide a solid interface upon the Det
 
 ### Constants
 Enum UIMode has been defined as following:
-`export enum UIMode {
-    Create = 1,
-    Change = 2,
-    Display = 3,
+
+`export enum UIMode {`
+    `Create = 1,`
+    `Change = 2,`
+    `Display = 3,`
     
-    Invalid = 9
-};`
+    `Invalid = 9`
+`};`
 
 There are two utility functions have been defined as well:
-`
-export function isUIEditable(mode: UIMode): boolean {
-    return mode === UIMode.Create || mode === UIMode.Change;
-}
 
-export function getUIModeString(mode: UIMode): string {
-    switch(mode) {
-        case UIMode.Create:
-            return "Common.Create";
+`export function isUIEditable(mode: UIMode): boolean {`
+    `return mode === UIMode.Create || mode === UIMode.Change;`
+`}`
 
-        case UIMode.Change:
-            return "Common.Change";
+`export function getUIModeString(mode: UIMode): string {`
+    `switch(mode) {`
+        `case UIMode.Create:`
+            `return "Common.Create";`
 
-        case UIMode.Display:
-            return "Common.Display";
+        `case UIMode.Change:`
+            `return "Common.Change";`
 
-        default:
-            return "";
-    }
-}`
+        `case UIMode.Display:`
+            `return "Common.Display";`
+
+        `default:`
+            `return "";`
+    `}`
+`}`
 
 ### Interface
 The interface IUIDetailPage defined as following:
-export declare abstract class IUIDetailPage {
-    public IsUIEditable(): boolean;
-    public currentUIMode(): UIMode;
-    public currentUIModeString(): string;
-}
+
+`export declare abstract class IUIDetailPage {`
+    `public IsUIEditable(): boolean;`
+    `public currentUIMode(): UIMode;`
+    `public currentUIModeString(): string;`
+`}`
 
 ### Example of implementation
 
