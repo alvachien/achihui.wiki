@@ -62,4 +62,26 @@ The interface IUIDetailPage defined as following:
 `}`
 
 ### Example of implementation
+Finance Control Center detail page implements the interface IUIDetailPage.
+
+It defines the attributes
+`  private routerID: number; // Current ID in routing
+  public uiMode: HIHCommon.UIMode = HIHCommon.UIMode.Create;
+`
+
+And the methods:
+`  ////////////////////////////////////////////`
+  `// Methods for interface methods`
+  `////////////////////////////////////////////`
+  `IsUIEditable() {`
+    `return HIHCommon.isUIEditable(this.currentUIMode());`
+  `}`
+  `currentUIMode() {`
+    `return this.uiMode;`
+  `}`
+  `currentUIModeString() {`
+    `return HIHCommon.getUIModeString(this.currentUIMode());`
+  `}`
+
+
 
