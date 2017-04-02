@@ -1,3 +1,4 @@
+## Overview
 There are two kinds of page of the UI development of HIH:
 * List page
 * Detail page
@@ -12,3 +13,52 @@ The detail page, show the detail information of one specified object only.It sup
 * Create
 * Read (Display) 
 * Update (Change)
+
+## List page
+TBD.
+
+## Detail page
+Due to the complexity of the Detail page, provide a solid interface upon the Detail page will make the development much easier.
+
+### Constants
+Enum UIMode has been defined as following:
+`export enum UIMode {
+    Create = 1,
+    Change = 2,
+    Display = 3,
+    
+    Invalid = 9
+};`
+
+There are two utility functions have been defined as well:
+`
+export function isUIEditable(mode: UIMode): boolean {
+    return mode === UIMode.Create || mode === UIMode.Change;
+}
+
+export function getUIModeString(mode: UIMode): string {
+    switch(mode) {
+        case UIMode.Create:
+            return "Common.Create";
+
+        case UIMode.Change:
+            return "Common.Change";
+
+        case UIMode.Display:
+            return "Common.Display";
+
+        default:
+            return "";
+    }
+}`
+
+### Interface
+The interface IUIDetailPage defined as following:
+export declare abstract class IUIDetailPage {
+    public IsUIEditable(): boolean;
+    public currentUIMode(): UIMode;
+    public currentUIModeString(): string;
+}
+
+### Example of implementation
+
