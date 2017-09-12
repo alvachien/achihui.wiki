@@ -19,7 +19,9 @@ The detail page, however, show the detail information of one specified object on
 For list page, there are actually two parts of information returned from Web API to UI. The first part is the total count, and second part is the just the current set.
 
 The JSON format:` {"contentList":[],"totalCount":0}`
+
 contentList: the real data;
+
 totalCount: the count of real data.
 
 ## Detail page
@@ -28,11 +30,13 @@ Due to the complexity of the Detail page, provide a solid interface upon the Det
 ### Constants
 Enum UIMode has been defined as following:
 
-`export enum UIMode { ListMode = 0, Create = 1, Change = 2, Display = 3, Invalid = 9 };`
+`export enum UIMode { Create = 1, Change = 2, Display = 3, Invalid = 9 };`
 
 There are two utility functions have been defined as well:
 
-`export function isUIEditable(mode: UIMode): boolean { return mode === UIMode.Create || mode === UIMode.Change; }`
+`export function isUIEditable(mode: UIMode): boolean { `
+`return mode === UIMode.Create || mode === UIMode.Change; `
+`}`
 
 `export function getUIModeString(mode: UIMode): string {`
     `switch(mode) {`
@@ -68,18 +72,18 @@ It defines the attributes
 `
 
 And the methods:
-`  ////////////////////////////////////////////`
-  `// Methods for interface methods`
-  `////////////////////////////////////////////`
-  `IsUIEditable() {`
-    `return HIHCommon.isUIEditable(this.currentUIMode());`
-  `}`
-  `currentUIMode() {`
-    `return this.uiMode;`
-  `}`
-  `currentUIModeString() {`
-    `return HIHCommon.getUIModeString(this.currentUIMode());`
-  `}`
+`////////////////////////////////////////////`
+`// Methods for interface methods`
+`////////////////////////////////////////////`
+`IsUIEditable() {`
+  `return HIHCommon.isUIEditable(this.currentUIMode());`
+`}`
+`currentUIMode() {`
+  `return this.uiMode;`
+`}`
+`currentUIModeString() {`
+  `return HIHCommon.getUIModeString(this.currentUIMode());`
+`}`
 
 
 
